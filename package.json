@@ -8,6 +8,7 @@
     "onlyBuiltDependencies": [
       "core-js",
       "core-js-pure",
+      "esbuild",
       "tree-sitter",
       "tree-sitter-javascript"
     ]
