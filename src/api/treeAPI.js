@@ -1,6 +1,6 @@
-const express = require("express");
-const Parser = require("tree-sitter");
-const JavaScript = require("tree-sitter-javascript");
+import express, { json } from "express";
+import Parser, { Query } from "tree-sitter";
+import JavaScript from "tree-sitter-javascript";
 
 const app = express();
 const port = 3030; // Port to run the server on (temporary for testing: 3030)
@@ -17,7 +17,7 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(express.json());
+app.use(json());
 
 /**
  * Parse the AST and build a tree for React
@@ -125,7 +125,7 @@ app.post("/query", (req, res) => {
     try {
         const { code, query } = req.body;
         const tree = parser.parse(code);
-        const queryObj = new Parser.Query(JavaScript, query);
+        const queryObj = new Query(JavaScript, query);
 
         // Use queryObj.captures to capture multiple matches
         const matches = queryObj.captures(tree.rootNode).map((capture) => {
