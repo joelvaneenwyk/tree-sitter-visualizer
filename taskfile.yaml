@@ -5,6 +5,44 @@ version: '3'
 tasks:
   default:
     cmds:
+      - task: run
+
+  run:
+    cmds:
+      - task: build
+      - task: start
+
+  start:
+    deps: [react, server]
+
+  sync:
+    sources:
+      - package.json
+      - pnpm-lock.yaml
+    generates:
+      - node_modules/.bin/jest
+      - node_modules/.bin/rollup
+    cmds:
       - pnpm install
+
+  build:
+    deps: [sync]
+    sources:
+      - src/*.js
+    generates:
+      - build/index.html
+      - asset-manifest.json
+    cmds:
       - pnpm run build
+
+  react:
+    deps: [build]
+    aliases: [frontend, start]
+    cmds:
       - pnpm run start
+
+  server:
+    internal: true
+    aliases: [backend, api]
+    cmds:
+      - pnpm run server
