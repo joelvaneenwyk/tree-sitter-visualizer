@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Tree } from 'primereact/tree';
+import PropTypes from 'prop-types';
 import { ContextMenu } from 'primereact/contextmenu';
 import { Dialog } from 'primereact/dialog';
 import { Splitter, SplitterPanel } from 'primereact/splitter';
@@ -112,6 +113,9 @@ const TreeComponent = (props) => {
       </Splitter>
     </div>
   );
+};
+TreeComponent.propTypes = {
+  parsedTree: PropTypes.object,
 };
 
 export default TreeComponent;
