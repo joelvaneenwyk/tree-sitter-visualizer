@@ -2,7 +2,7 @@
 
 Welcome to the Tree Sitter Visualizer! 🚀 This tool lets you explore and understand your JavaScript code effortlessly. Analyze the Abstract Syntax Tree (AST), run custom queries, and visualize the results with an interactive tree component.
 
-![Image of Tree Sitter Visualizer](src/demos/main-image.png)
+![Image of Tree Sitter Visualizer](./public/demos/main-image.png)
 
 ## Why Use Tree Sitter Visualizer? 🤔
 
@@ -34,14 +34,14 @@ Practicing Tree Sitter queries has never been easier.
 - **Code Input Tab:** Enter your JavaScript code in the provided code editor.
 - **Run Code Button:** Click the "Run Code" button to parse and visualize the AST.
 
-![Demo of a parse using Tree Sitter Visualizer](src/demos/parse-demo.gif)
+![Demo of a parse using Tree Sitter Visualizer](./public/demos/parse-demo.gif)
 
 ### Query Input 📜
 
 - **Query Input Tab:** Enter your Tree Sitter Query in the provided Query editor.
 - **Run Query Button:** Click the "Run Query" button to parse and visualize the AST(s).
 
-![Demo of a query using Tree Sitter Visualizer](src/demos/query-demo.gif)
+![Demo of a query using Tree Sitter Visualizer](./public/demos/query-demo.gif)
 
 ### How the Tree Works 🌲
 
@@ -51,14 +51,14 @@ The tree component follows the exact structure of the tree-sitter tree, it is no
 - **Context Menu:** Right-click on nodes to view the context menu and click "View Code" to see the source code.
 - **Search:** Use the search bar to filter nodes based on your criteria.
 
-![Demo of a source code view using Tree Sitter Visualizer](src/demos/view-code-demo.gif)
+![Demo of a source code view using Tree Sitter Visualizer](./public/demos/view-code-demo.gif)
 
 ## Alerts 📬
 
 - When you hit the "Run Code" or "Run Query" button, check the notification for the status of your query or code parsing.
 - Receive notifications for API or query errors.
 
-![Demo of a query error alert using Tree Sitter Visualizer](src/demos/query-error-demo.gif)
+![Demo of a query error alert using Tree Sitter Visualizer](./public/demos/query-error-demo.gif)
 
 ## Tips 🚦
 
@@ -66,7 +66,7 @@ The tree component follows the exact structure of the tree-sitter tree, it is no
 - Use Splitters to resize different parts of the screen.
 - Try copying the `toString()` field of the node information tab to get started with a query.
 
-![Demo of a code error using Tree Sitter Visualizer](src/demos/error-demo.gif)
+![Demo of a code error using Tree Sitter Visualizer](./public/demos/error-demo.gif)
 
 ## References 🛠️
 
