@@ -14,8 +14,12 @@ import 'prismjs/components/prism-javascript';
 import 'prismjs/themes/prism.css';
 
 function App() {
-  const [code, setCode] = useState(`function name(arg1, arg2) {\n  let x = 0;\n  if (arg1 > 0) {\n    assert(false);\n  } else {\n    assert(true);\n  }\n  return x;\n}`);
-  const [query, setQuery] = useState(`(if_statement\n\tcondition: (parenthesized_expression) @condition\n\tconsequence: (_)\n)`);
+  const [code, setCode] = useState(
+    `function name(arg1, arg2) {\n  let x = 0;\n  if (arg1 > 0) {\n    assert(false);\n  } else {\n    assert(true);\n  }\n  return x;\n}`,
+  );
+  const [query, setQuery] = useState(
+    `(if_statement\n\tcondition: (parenthesized_expression) @condition\n\tconsequence: (_)\n)`,
+  );
   const [parsedTree, setParsedTree] = useState(null);
   const [queryResults, setQueryResults] = useState(null);
   const [activeCodeTabIndex, setActiveCodeTabIndex] = useState(0);
@@ -45,7 +49,10 @@ function App() {
         showToast('success', 'Code parsed successfully!');
       } else {
         console.error('Server returned an error:', response.statusText);
-        showToast('error', 'Error parsing code. Please check the code and try again.');
+        showToast(
+          'error',
+          'Error parsing code. Please check the code and try again.',
+        );
       }
     } catch (error) {
       console.error('An error occurred during the fetch:', error);
@@ -76,7 +83,10 @@ function App() {
         showToast('success', 'Query executed successfully!');
       } else {
         console.error('Server returned an error:', response.statusText);
-        showToast('error', 'Invalid Query. Please check the query and try again.');
+        showToast(
+          'error',
+          'Invalid Query. Please check the query and try again.',
+        );
       }
     } catch (error) {
       console.error('An error occurred during the fetch:', error);
@@ -85,18 +95,26 @@ function App() {
   };
 
   const showToast = (severity, detail) => {
-    toast.current.show({ severity, summary: severity === 'success' ? 'Success' : 'Error', detail, life: 3000 });
+    toast.current.show({
+      severity,
+      summary: severity === 'success' ? 'Success' : 'Error',
+      detail,
+      life: 3000,
+    });
   };
 
   return (
     <PrimeReactProvider>
-      <Toast ref={toast}/>
+      <Toast ref={toast} />
       <Splitter style={{ height: '100vh' }}>
         {/* Left Half - Code and Query Input */}
         <SplitterPanel>
           <div style={{ width: '100%' }}>
-            <TabView activeIndex={activeCodeTabIndex} onTabChange={(e) => setActiveCodeTabIndex(e.index)}>
-              <TabPanel header="Code Input">
+            <TabView
+              activeIndex={activeCodeTabIndex}
+              onTabChange={(e) => setActiveCodeTabIndex(e.index)}
+            >
+              <TabPanel header='Code Input'>
                 <Editor
                   value={code}
                   onValueChange={(code) => setCode(code)}
@@ -110,10 +128,14 @@ function App() {
                   }}
                 />
                 <div style={{ marginTop: '10px' }}>
-                  <Button label="Run Code" icon="pi pi-check" onClick={handleCodeSubmit} />
+                  <Button
+                    label='Run Code'
+                    icon='pi pi-check'
+                    onClick={handleCodeSubmit}
+                  />
                 </div>
               </TabPanel>
-              <TabPanel header="Query Input">
+              <TabPanel header='Query Input'>
                 <Editor
                   value={query}
                   onValueChange={(query) => setQuery(query)}
@@ -127,7 +149,11 @@ function App() {
                   }}
                 />
                 <div style={{ marginTop: '10px' }}>
-                  <Button label="Run Query" icon="pi pi-search" onClick={handleQuerySubmit} />
+                  <Button
+                    label='Run Query'
+                    icon='pi pi-search'
+                    onClick={handleQuerySubmit}
+                  />
                 </div>
               </TabPanel>
             </TabView>
@@ -137,12 +163,19 @@ function App() {
         {/* Right Half - Tree Component */}
         <SplitterPanel>
           <div style={{ width: '100%' }}>
-            <TabView activeIndex={activeTreeTabIndex} onTabChange={(e) => setActiveTreeTabIndex(e.index)}>
-              <TabPanel header="Abstract Syntax Tree">
-                {parsedTree && <TreeComponent parsedTree={parsedTree} codeInput={code} />}
+            <TabView
+              activeIndex={activeTreeTabIndex}
+              onTabChange={(e) => setActiveTreeTabIndex(e.index)}
+            >
+              <TabPanel header='Abstract Syntax Tree'>
+                {parsedTree && (
+                  <TreeComponent parsedTree={parsedTree} codeInput={code} />
+                )}
               </TabPanel>
-              <TabPanel header="Query Matches">
-                {queryResults && <TreeComponent parsedTree={queryResults} codeInput={code} />}
+              <TabPanel header='Query Matches'>
+                {queryResults && (
+                  <TreeComponent parsedTree={queryResults} codeInput={code} />
+                )}
               </TabPanel>
             </TabView>
           </div>

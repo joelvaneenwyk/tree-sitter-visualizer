@@ -6,11 +6,11 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     testMatch: ['**/*.test.jsx'],
-    globals: true
+    globals: true,
   },
   esbuild: {
-    loader: "jsx",
+    loader: 'jsx',
     include: /.*\.js[x]$/,
-    exclude: []
-  }
+    exclude: [],
+  },
 });

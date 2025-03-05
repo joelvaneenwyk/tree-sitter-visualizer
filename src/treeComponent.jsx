@@ -40,14 +40,21 @@ const TreeComponent = (props) => {
   ];
 
   return (
-    <div className="tree">
+    <div className='tree'>
       {/* Context Menu */}
       <ContextMenu model={menuItems} ref={contextMenu} />
       {/* Source Code Dialog */}
-      <Dialog header="Source Code" visible={visible} modal={false} maximizable style={{ width: '40vw' }} onHide={() => setVisible(false)}>
+      <Dialog
+        header='Source Code'
+        visible={visible}
+        modal={false}
+        maximizable
+        style={{ width: '40vw' }}
+        onHide={() => setVisible(false)}
+      >
         {contextNodeInfo && (
-          <div className="code-portion">
-            <Prism language="js" style={oneLight}>
+          <div className='code-portion'>
+            <Prism language='js' style={oneLight}>
               {contextNodeInfo.text}
             </Prism>
           </div>
@@ -59,17 +66,17 @@ const TreeComponent = (props) => {
           <div style={{ width: '100%' }}>
             <Tree
               value={nodes}
-              selectionMode="single"
+              selectionMode='single'
               onSelect={onSelect}
               filter
               contextMenuSelectionKey={selectedNodeKey}
               onContextMenuSelectionChange={(e) => setSelectedNodeKey(e.value)}
-              filterMode="lenient"
-              filterPlaceholder="Search for a node"
+              filterMode='lenient'
+              filterPlaceholder='Search for a node'
               expandedKeys={expandedKeys}
               onToggle={(e) => setExpandedKeys(e.value)}
               onContextMenu={onContextMenu}
-              className="p-tree"
+              className='p-tree'
             />
           </div>
         </SplitterPanel>
@@ -77,18 +84,25 @@ const TreeComponent = (props) => {
         <SplitterPanel size={30} minSize={0} style={{ overflow: 'auto' }}>
           <div style={{ width: '100%' }}>
             {selectedNodeInfo && (
-              <div className="node-info-card" style={{ fontSize: '0.9em' }} >
-                <div className="card-header">
+              <div className='node-info-card' style={{ fontSize: '0.9em' }}>
+                <div className='card-header'>
                   <h2>{selectedNodeInfo.type}</h2>
                   <p>typeId: {selectedNodeInfo.typeId}</p>
                 </div>
-                <div className="card-body">
+                <div className='card-body'>
                   <ul style={{ listStyleType: 'none', padding: 0 }}>
-                    {Object.entries(selectedNodeInfo).slice(0, -2).map(([key, value]) => (
-                      <li key={key}>
-                        <strong>{key}:</strong> {typeof value === 'boolean' ? (value ? 'Yes' : 'No') : value}
-                      </li>
-                    ))}
+                    {Object.entries(selectedNodeInfo)
+                      .slice(0, -2)
+                      .map(([key, value]) => (
+                        <li key={key}>
+                          <strong>{key}:</strong>{' '}
+                          {typeof value === 'boolean'
+                            ? value
+                              ? 'Yes'
+                              : 'No'
+                            : value}
+                        </li>
+                      ))}
                   </ul>
                 </div>
               </div>
