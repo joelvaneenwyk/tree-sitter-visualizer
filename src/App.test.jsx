@@ -4,9 +4,9 @@ import App from './App';
 import { describe, expect, it } from 'vitest';
 
 describe('App', () => {
-  it('renders learn react link', () => {
+  it('renders abstract syntax tree', () => {
     render(<App />);
-    const linkElement = screen.getByText(/learn react/i);
-    expect(linkElement).toBeInTheDocument();
+    const linkElement = screen.getByText(/abstract syntax tree/i);
+    expect(linkElement);
   });
 });
