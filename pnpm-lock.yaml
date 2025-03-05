@@ -117,6 +117,9 @@ importers:
       prettier:
         specifier: ^3.5.3
         version: 3.5.3
+      prop-types:
+        specifier: ^15.8.1
+        version: 15.8.1
       vite:
         specifier: ^6.2.0
         version: 6.2.0(@types/node@22.13.9)(jiti@1.21.7)(terser@5.39.0)(yaml@2.7.0)
