@@ -34,18 +34,14 @@ Practicing Tree Sitter queries has never been easier.
 - **Code Input Tab:** Enter your JavaScript code in the provided code editor.
 - **Run Code Button:** Click the "Run Code" button to parse and visualize the AST.
 
-###
 ![Demo of a parse using Tree Sitter Visualizer](src/demos/parse-demo.gif)
-
 
 ### Query Input 📜
 
 - **Query Input Tab:** Enter your Tree Sitter Query in the provided Query editor.
 - **Run Query Button:** Click the "Run Query" button to parse and visualize the AST(s).
 
-###
 ![Demo of a query using Tree Sitter Visualizer](src/demos/query-demo.gif)
-
 
 ### How the Tree Works 🌲
 
@@ -55,7 +51,6 @@ The tree component follows the exact structure of the tree-sitter tree, it is no
 - **Context Menu:** Right-click on nodes to view the context menu and click "View Code" to see the source code.
 - **Search:** Use the search bar to filter nodes based on your criteria.
 
-###
 ![Demo of a source code view using Tree Sitter Visualizer](src/demos/view-code-demo.gif)
 
 ## Alerts 📬
@@ -63,7 +58,6 @@ The tree component follows the exact structure of the tree-sitter tree, it is no
 - When you hit the "Run Code" or "Run Query" button, check the notification for the status of your query or code parsing.
 - Receive notifications for API or query errors.
 
-###
 ![Demo of a query error alert using Tree Sitter Visualizer](src/demos/query-error-demo.gif)
 
 ## Tips 🚦
@@ -72,7 +66,6 @@ The tree component follows the exact structure of the tree-sitter tree, it is no
 - Use Splitters to resize different parts of the screen.
 - Try copying the `toString()` field of the node information tab to get started with a query.
 
-###
 ![Demo of a code error using Tree Sitter Visualizer](src/demos/error-demo.gif)
 
 ## References 🛠️
@@ -106,6 +99,5 @@ Huge thanks to all my dependencies:
 3. **Node Selection Not Retained Between Tabs:**
    - **Issue:** The selected node is not retained when navigating between AST and Query Matches tabs.
    - **Workaround:** Re-select the node in the desired tab to view its details.
-
 
 Feel free to explore and enhance this Tree Sitter Visualizer! Happy queries! 🚀🌈✨
