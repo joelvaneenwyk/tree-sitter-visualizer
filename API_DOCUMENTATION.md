@@ -2,6 +2,8 @@
 
 ## Overview
 
+> [src/api/treeAPI.js](./src/api/treeAPI.js)
+
 The TreeAPI serves as the backend for Tree Sitter Visualizer, handling parsing, querying, and node relationship retrieval. It operates on the JavaScript grammar using Tree Sitter.
 
 ## Endpoints
