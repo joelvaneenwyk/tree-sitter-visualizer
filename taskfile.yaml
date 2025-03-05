@@ -12,6 +12,10 @@ tasks:
       - task: build
       - task: start
 
+  format:
+    cmds:
+      - pnpm run format
+
   start:
     deps: [react, server]
 
