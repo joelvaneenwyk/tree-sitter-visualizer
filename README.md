@@ -73,15 +73,19 @@ The tree component follows the exact structure of the tree-sitter tree, it is no
 Huge thanks to all my dependencies:
 
 - **PrimeReact:** A collection of rich UI components for React.
+
   - [PrimeReact Documentation](https://primefaces.org/primereact/showcase/#/)
 
 - **Tree-Sitter:** A parser generator tool and an incremental parsing library.
+
   - [Tree-Sitter GitHub Repository](https://github.com/tree-sitter/tree-sitter)
 
 - **Prism:** A lightweight, extensible syntax highlighter.
+
   - [Prism GitHub Repository](https://github.com/PrismJS/prism)
 
 - **Express:** A fast, unopinionated, minimalist web framework for Node.js.
+
   - [Express.js Documentation](https://expressjs.com/)
 
 - **tree-sitter-javascript:** The JavaScript grammar for Tree-Sitter.
@@ -93,6 +97,7 @@ Huge thanks to all my dependencies:
    - **Issue:** Text may appear doubled in the code input field for extensive code.
    - **Workaround:** Break down large code inputs to mitigate display problems.
 2. **Node Expansion Status Not Retained Between Tabs:**
+
    - **Issue:** The selected node's expansion status is not retained when switching between AST and Query Matches tabs.
    - **Workaround:** Manual re-expansion of nodes is required after switching tabs to maintain the selected node's visibility.
 
