@@ -19,6 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: npm install --global corepack@latest
       - run: corepack enable
       - run: pnpm install
       - run: pnpm test
@@ -34,6 +35,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: npm install --global corepack@latest
       - run: corepack enable
       - run: pnpm install
       - run: pnpm publish
