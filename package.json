@@ -23,7 +23,6 @@
     "start": "npm run vite:start",
     "build": "npm run vite:build",
     "test": "vitest",
-    "github": "dotenv pnpm publish",
     "server": "cd ./src/api/ && node ./treeAPI.js",
     "format": "npm run format:eslint && npm run format:prettier",
     "format:prettier": "prettier --write .",
