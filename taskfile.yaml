@@ -2,10 +2,19 @@
 
 version: '3'
 
+dotenv: ['.env']
+
 tasks:
   default:
     cmds:
       - task: run
+
+  publish:
+    deps: [sync]
+    cmds:
+      - cmd: |
+          pnpm publish \
+            --no-git-checks
 
   run:
     cmds:
